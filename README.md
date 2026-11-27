@@ -68,6 +68,8 @@ The prefix search reached 6,560 singletons. Its quotient bound certified 5,875 o
 
 ## Reproducing the result
 
+The Lean sources on this branch prove the decimal induction, the square bound used in it, the fixed-point list through 798, and $F(798)=933$. The theorem `classify_of_finite_checks` gives the unrestricted classification under two explicit bounded hypotheses. Those hypotheses are $F(n)<n$ for $799\le n<10^9$ and $H(n)<n$ for $10^9\le n<10^{10}$. The Python program discharges them in the computer-assisted proof. Porting that calculation to the Lean kernel is separate work. [Lean statement](Challenge.lean) · [Decimal induction](QuotientBounds.lean) · [Finite reduction](FiniteReduction.lean)
+
 The first proof uses Python 3.9 or later and only the standard library. The second proof uses Node.js 18 or later and its built-in modules. Run each command from the directory containing these files.
 
 ~~~sh

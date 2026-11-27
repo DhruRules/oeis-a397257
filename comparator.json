@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "FiniteReduction",
+  "theorem_names": [
+    "A397257.classify_of_finite_checks",
+    "A397257.last_excess_value"
+  ],
+  "definition_names": [
+    "A397257.digitProduct",
+    "A397257.divisorSum",
+    "A397257.mass",
+    "A397257.quotients",
+    "A397257.quotientSum"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

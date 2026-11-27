@@ -1,6 +1,9 @@
 .lake/
 __pycache__/
 *.olean
+*.olean.private
+*.olean.server
 *.ilean
 *.ir
+*.ir.sig
 *.zip

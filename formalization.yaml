@@ -1,0 +1,76 @@
+version: v0.4
+project:
+  name: "A finite reduction for the fixed points of the decimal divisor digit-product sum"
+  description: >-
+    Let F(n) be the sum of the decimal digit products of the divisors of n, and
+    let H(n) be the analogous sum over the distinct positive floor quotients of n.
+    We prove that F(n)<n for 799 through 999999999, together with H(n)<n for
+    the full decade 10^9 through 10^10-1, implies the exact five positive
+    fixed points 1, 14, 27, 156, 196 and F(n)<n for all n above 798.
+    The proof propagates H across decimal digits, verifies the small fixed points
+    in the kernel, and proves F(798)=933. The companion note and two external
+    computational certificates give an unconditional mathematical classification.
+  authors:
+    - name: "Dhruvik Patel"
+      github: "DhruRules"
+  responsible_maintainers:
+    - name: "Dhruvik Patel"
+      github: "DhruRules"
+  license: "Apache-2.0"
+classification:
+  arxiv: [math.NT]
+  msc2020: [11A63, 11Y35]
+sources:
+  - title: "OEIS A397257, fixed points of the sum of the digital products of the divisors"
+    id: "https://oeis.org/A397257"
+    type: other
+    relationship: background
+    contributors:
+      - name: "M. F. Hasler"
+        role: "sequence author and conjecture proposer"
+      - name: "David Radcliffe"
+        role: "previous finite search through one billion"
+  - title: "OEIS A093811, sum of the digital products of the divisors of n"
+    id: "https://oeis.org/A093811"
+    type: other
+    relationship: background
+    contributors:
+      - name: "Jason Earls"
+        role: "sequence author"
+      - name: "M. F. Hasler"
+        role: "proposer of the sharp eventual inequality"
+  - title: "The five fixed points of the divisor digit-product sum"
+    id: "https://github.com/DhruRules/oeis-a397257/tree/a4c3597c708f1cddf58e8081a3f5b241e84f1b77"
+    type: other
+    relationship: formalizes
+    authors: ["Dhruvik Patel"]
+status:
+  scope: "The two compared declarations are the reduction with explicit bounded premises and an unconditional value at 798. The solution contains no placeholders."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4 and Mathlib with independent Python and Node.js checkers."
+      prompting_notes: "The maintainer selected A397257 and asked for a proof and publication."
+  notes: "Codex developed the two mathematical arguments, wrote and ran the numerical checkers, and formalized the decimal induction."
+fidelity:
+  divergences: "The registered theorem proposed on this branch is a finite reduction. Its two finite premises are explicit. The external integer certificates are independent of the Lean kernel."
+review:
+  status: self-assessed
+  reviewers: []
+  notes: "The local Lean proofs were compiled and their axiom dependencies inspected. Public GitHub CI reproduced both external certificates at the research-note release."
+alignment:
+  namespace: A397257
+  statements:
+    - source: "Decimal induction and finite reduction in the research note"
+      lean: A397257.classify_of_finite_checks
+      module: FiniteReduction
+      status: proved
+    - source: "A093811 at 798"
+      lean: A397257.last_excess_value
+      module: FiniteReduction
+      status: proved
