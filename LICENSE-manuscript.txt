@@ -1,0 +1,9 @@
+The five fixed points of the divisor digit-product sum
+Copyright 2026 Dhruvik Patel
+
+The mathematical write-ups in README.md and prime-factors.md are licensed
+under Creative Commons Attribution 4.0 International (CC BY 4.0).
+See https://creativecommons.org/licenses/by/4.0/legalcode.en.
+
+Please credit Dhruvik Patel and retain the description of OpenAI Codex's
+contributions. Cite the version used and indicate any changes.

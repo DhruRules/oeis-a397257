@@ -1,0 +1,13 @@
+name: Verify both fixed-point certificates
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check the quotient proof
+        run: python3 verify_quotients.py
+      - name: Check the prime-factor proof
+        run: node verify.js
