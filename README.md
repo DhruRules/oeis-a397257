@@ -68,7 +68,17 @@ The prefix search reached 6,560 singletons. Its quotient bound certified 5,875 o
 
 ## Reproducing the result
 
-The Lean sources on this branch prove the decimal induction, the square bound used in it, the fixed-point list through 798, and $F(798)=933$. The theorem `classify_of_finite_checks` gives the unrestricted classification under two explicit bounded hypotheses. Those hypotheses are $F(n)<n$ for $799\le n<10^9$ and $H(n)<n$ for $10^9\le n<10^{10}$. The Python program discharges them in the computer-assisted proof. Porting that calculation to the Lean kernel is separate work. [Lean statement](Challenge.lean) · [Decimal induction](QuotientBounds.lean) · [Finite reduction](FiniteReduction.lean)
+The Lean project gives the unconditional fixed-point list and the sharp cutoff. Run `lake exe cache get` and `lake build Solution` with the pinned toolchain. The finite verification uses 10,337 adjacent intervals from 799 through 9,999,999,999. For each interval it bounds the contribution of the first few complementary indices directly. For larger indices it groups floor quotients by their decimal prefixes. The same bound for this remaining contribution can serve several adjacent intervals. Lean checks every arithmetic inequality and verifies that the intervals cover both required ranges. [Theorems](Solution.lean) · [Interval bound](IntervalCheck.lean) · [Certificate checker](CheckBands.lean) · [Coverage](Certificate/Coverage.lean)
+
+For the interval bound used by Lean, let $T_K(n)$ denote the sum of $P(q)$ over distinct quotients $q=\lfloor n/m\rfloor$ with $K<m\le n$. A positive parent $q=\lfloor t/m\rfloor$ occurs for $c=\lfloor t/q\rfloor-\lfloor t/(q+1)\rfloor$ possible indices. Its distinct children after appending a digit have total product at most $P(q)\min(45,9c)$. Each additional group of $9P(q)$ beyond the first can occur only when $j q^2\le t$, where $j=1,2,3,4$. The one-digit children together contribute at most 45. With $S$ as above, this gives, for every $0\le r<10$,
+
+$$
+T_K(10t+r)\le 9T_K(t)+45+
+9\sum_{j=1}^4 S\!\left(\min\!\left(\left\lfloor\frac{t}{K+1}\right\rfloor,
+\left\lfloor\sqrt{t/j}\right\rfloor\right)\right).
+$$
+
+The interval endpoints and cutoffs are already in the repository. Run `node generate_bands.mjs --write` to regenerate them. The generator selects the partition. Lean verifies coverage and the numerical bounds. [Proof of the tail inequality](QuotientTail.lean) · [Witness generator](generate_bands.mjs) · [Decimal induction](QuotientBounds.lean)
 
 The first proof uses Python 3.9 or later and only the standard library. The second proof uses Node.js 18 or later and its built-in modules. Run each command from the directory containing these files.
 

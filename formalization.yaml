@@ -1,15 +1,12 @@
 version: v0.4
 project:
-  name: "A finite reduction for the fixed points of the decimal divisor digit-product sum"
+  name: "The five fixed points of the decimal divisor digit-product sum"
   description: >-
-    Let F(n) be the sum of the decimal digit products of the divisors of n, and
-    let H(n) be the analogous sum over the distinct positive floor quotients of n.
-    We prove that F(n)<n for 799 through 999999999, together with H(n)<n for
-    the full decade 10^9 through 10^10-1, implies the exact five positive
-    fixed points 1, 14, 27, 156, 196 and F(n)<n for all n above 798.
-    The proof propagates H across decimal digits, verifies the small fixed points
-    in the kernel, and proves F(798)=933. The companion note and two external
-    computational certificates give an unconditional mathematical classification.
+    Let F(n) be the sum of the decimal digit products of all positive divisors
+    of n. Its positive fixed points are exactly 1, 14, 27, 156 and 196.
+    Moreover F(n)<n for every n above 798, while F(798)=933.
+    A digit-by-digit induction bounds the sum on distinct floor quotients.
+    Interval certificates cover both finite ranges used to start the induction.
   authors:
     - name: "Dhruvik Patel"
       github: "DhruRules"
@@ -45,7 +42,7 @@ sources:
     relationship: formalizes
     authors: ["Dhruvik Patel"]
 status:
-  scope: "The two compared declarations are the reduction with explicit bounded premises and an unconditional value at 798. The solution contains no placeholders."
+  scope: "Exact positive fixed points, strict inequality above 798, and the value at 798. All three statements are unconditional."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -56,19 +53,23 @@ automation:
       framework: "OpenAI Codex"
       tool_setup: "Lean 4 and Mathlib with independent Python and Node.js checkers."
       prompting_notes: "The maintainer selected A397257 and asked for a proof and publication."
-  notes: "Codex developed the two mathematical arguments, wrote and ran the numerical checkers, and formalized the decimal induction."
+  notes: "Codex developed the two mathematical arguments, wrote the independent numerical checkers, and formalized the interval certificate and decimal induction."
 fidelity:
-  divergences: "The registered theorem proposed on this branch is a finite reduction. Its two finite premises are explicit. The external integer certificates are independent of the Lean kernel."
+  divergences: "The Lean proof uses a different interval bound from the Python verification of the research note. It proves the same fixed points and sharp strict inequality."
 review:
   status: self-assessed
   reviewers: []
-  notes: "The local Lean proofs were compiled and their axiom dependencies inspected. Public GitHub CI reproduced both external certificates at the research-note release."
+  notes: "Local Lean verified the coverage and all three conclusions. Their axiom reports list propext, Classical.choice and Quot.sound. Public GitHub CI reproduced both external certificates at the research-note release. Independent human review is pending."
 alignment:
   namespace: A397257
   statements:
-    - source: "Decimal induction and finite reduction in the research note"
-      lean: A397257.classify_of_finite_checks
-      module: FiniteReduction
+    - source: "OEIS A397257, exact positive fixed-point conjecture"
+      lean: A397257.fixed_points
+      module: Solution
+      status: proved
+    - source: "OEIS A093811, eventual strict inequality"
+      lean: A397257.strict_after_798
+      module: Solution
       status: proved
     - source: "A093811 at 798"
       lean: A397257.last_excess_value

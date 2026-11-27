@@ -1,6 +1,6 @@
 name = "OeisA397257"
 version = "1.0.0"
-defaultTargets = ["QuotientBounds", "FiniteReduction", "Challenge"]
+defaultTargets = ["Solution", "Challenge"]
 
 [[require]]
 name = "mathlib"
@@ -12,6 +12,28 @@ name = "QuotientBounds"
 
 [[lean_lib]]
 name = "FiniteReduction"
+
+[[lean_lib]]
+name = "QuotientTail"
+
+[[lean_lib]]
+name = "DecimalEvaluation"
+
+[[lean_lib]]
+name = "DigitTable"
+
+[[lean_lib]]
+name = "IntervalCheck"
+
+[[lean_lib]]
+name = "CheckBands"
+
+[[lean_lib]]
+name = "Certificate"
+globs = ["Certificate.+"]
+
+[[lean_lib]]
+name = "Solution"
 
 [[lean_lib]]
 name = "Challenge"
